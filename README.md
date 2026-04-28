@@ -23,7 +23,7 @@
 ## O que é o Nibble?
 
 <p align="left">
-  <img src="/robo.png" align="right" width="220" style="margin-left: 20px; border-radius: 15px;">
+  <img src="/nibble-readme.png" align="right" width="220" style="margin-left: 20px; border-radius: 15px;">
   <div>
   <p>Toolkit de redes IP direto no navegador</p>
 
