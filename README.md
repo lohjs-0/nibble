@@ -9,7 +9,7 @@
 ╚═╝  ╚═══╝╚═╝╚═════╝ ╚═════╝ ╚══════╝╚══════╝
 ```
 
-**Calculadora de redes IP para quem pensa em binário.**
+**Aprenda e calcule subnetting visualmente, direto no navegador.**
 
 [![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)](https://developer.mozilla.org/docs/Web/JavaScript)
 [![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)](https://developer.mozilla.org/docs/Web/HTML)
@@ -23,13 +23,15 @@
 ## O que é o Nibble?
 
 <p align="left">
-  <img src="/robo.png" align="right" width="220" style="margin-left: 20px; border-radius: 15px;">
+  <img src="/nibble-readme.png" align="right" width="220" style="margin-left: 20px; border-radius: 15px;">
   <div>
   <p>Toolkit de redes IP direto no navegador</p>
 
+  >  Acesse: https://nibble-calc.netlify.app/
+
   Nibble é uma calculadora completa de endereçamento IP que roda 100% no browser, sem instalação e sem dependências. Calcula sub-redes, divide blocos com VLSM, detecta sobreposições, analisa IPv6 e ainda tem um quiz interativo para testar seus conhecimentos em redes.
 
-  > Um nibble são 4 bits — metade de um byte, a menor unidade com significado em endereçamento IP.
+  > Um nibble são 4 bits, metade de um byte, a menor unidade com significado em endereçamento IP.
 
   </div>
 </p>
@@ -123,9 +125,9 @@ Deploy    →  Netlify (drag and drop)
 - [x] Histórico com exportação CSV
 - [x] Quiz com resultado detalhado
 - [ ] Modo escuro/claro
-- [ ] Exportação JSON no histórico
-- [ ] Compartilhar cálculo via URL
-- [ ] PWA (funcionar offline)
+- [x] Exportação JSON no histórico
+- [x] Compartilhar cálculo via URL
+- [x] PWA (funcionar offline)
 
 ---
 

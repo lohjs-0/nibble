@@ -1,4 +1,5 @@
-import { calculate, cEx, exportJSON, exportCSV } from './module/calculator.js';
+import { calculate, cEx, exportJSON, exportCSV,
+         setExpertMode }                           from './module/calculator.js';
 import { calcVLSM, vAddRow, vRemoveRow }          from './module/vlsm.js';
 import { calcOverlap }                             from './module/overlap.js';
 import { calcIPv6, ip6Ex }                         from './module/ipv6.js';
@@ -7,7 +8,7 @@ import { renderHistory, clearHistory,
 import { nextQuestion, answerQuiz,
          startNewRound }                           from './module/quiz.js';
 
-// ── TAB SWITCH ────────────────────────────────────────────
+export let expertMode = false;
 
 const TAB_IDS = ['calc', 'vlsm', 'overlap', 'ipv6', 'history', 'quiz'];
 
@@ -20,8 +21,6 @@ function switchTab(id) {
   if (id === 'history') renderHistory();
 }
 
-// ── LOAD FROM HISTORY ─────────────────────────────────────
-
 function loadFromHistory(i) {
   const h = getAll();
   const x = h[i];
@@ -32,8 +31,6 @@ function loadFromHistory(i) {
   switchTab('calc');
   calculate();
 }
-
-// ── EXPORT HISTORY JSON ───────────────────────────────────
 
 function exportHistoryJSON() {
   const data = getAll();
@@ -46,8 +43,6 @@ function exportHistoryJSON() {
   URL.revokeObjectURL(a.href);
 }
 
-// ── SLIDER LISTENERS ──────────────────────────────────────
-
 document.getElementById('c-sl').addEventListener('input', function () {
   document.getElementById('c-sv').textContent = '/' + this.value;
 });
@@ -56,30 +51,37 @@ document.getElementById('ip6-sl').addEventListener('input', function () {
   document.getElementById('ip6-sv').textContent = '/' + this.value;
 });
 
-// ── GLOBALS ───────────────────────────────────────────────
+document.addEventListener('DOMContentLoaded', () => {
+  const toggle = document.getElementById('c-mode-toggle');
+  if (!toggle) return;
+
+  toggle.classList.add('mode-active');
+
+  toggle.addEventListener('click', () => {
+    expertMode = !expertMode;
+    toggle.textContent = expertMode ? '[ expert ]' : '[ inic ]';
+    toggle.classList.toggle('mode-active', !expertMode);
+    window._expertMode = expertMode;
+    setExpertMode(expertMode);
+  });
+});
 
 Object.assign(window, {
   switchTab,
   loadFromHistory,
-  // Calculadora
   calculate,
   cEx,
   exportJSON,
   exportCSV,
-  // VLSM
   calcVLSM,
   vAddRow,
   vRemoveRow,
-  // Overlap
   calcOverlap,
-  // IPv6
   calcIPv6,
   ip6Ex,
-  // Histórico
   clearHistory,
   exportHistoryCSV,
   exportHistoryJSON,
-  // Quiz
   nextQuestion,
   answerQuiz,
   startNewRound,

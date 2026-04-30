@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no"/>
   <title>Nibble — IP Toolkit</title>
 
-  <!-- PWA -->
   <link rel="manifest" href="/manifest.json"/>
   <meta name="theme-color" content="#28c840"/>
   <meta name="mobile-web-app-capable" content="yes"/>
@@ -14,7 +13,6 @@
   <link rel="apple-touch-icon" href="nibble.png"/>
   <link rel="icon" type="image/png" href="nibble.png"/>
 
-  <!-- SEO / compartilhamento -->
   <meta name="description" content="Calculadora de redes IP para quem pensa em binário."/>
   <meta property="og:title" content="Nibble — IP Toolkit"/>
   <meta property="og:description" content="Calculadora de redes IP para quem pensa em binário."/>
@@ -23,6 +21,23 @@
 
   <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="/style.css"/>
+
+  <style>
+    .tabs-row {
+      display: flex;
+      align-items: center;
+    }
+    .tabs-row .tabs {
+      flex: 1;
+    }
+    #c-mode-toggle {
+      flex-shrink: 0;
+      margin-left: 8px;
+      font-size: 10px;
+      padding: 4px 8px;
+      white-space: nowrap;
+    }
+  </style>
 </head>
 <body>
 <div class="wrapper">
@@ -34,25 +49,28 @@
     </div>
   </div>
 
-  <div class="tabs" role="tablist" aria-label="Navegação">
-    <button class="tab active" onclick="switchTab('calc')"    role="tab" aria-selected="true"  aria-controls="tab-calc">
-      <span class="tab-icon">⌨</span><span class="tab-label">calc</span>
-    </button>
-    <button class="tab" onclick="switchTab('vlsm')"    role="tab" aria-selected="false" aria-controls="tab-vlsm">
-      <span class="tab-icon">⊕</span><span class="tab-label">vlsm</span>
-    </button>
-    <button class="tab" onclick="switchTab('overlap')" role="tab" aria-selected="false" aria-controls="tab-overlap">
-      <span class="tab-icon">⊗</span><span class="tab-label">overlap</span>
-    </button>
-    <button class="tab" onclick="switchTab('ipv6')"    role="tab" aria-selected="false" aria-controls="tab-ipv6">
-      <span class="tab-icon">⑥</span><span class="tab-label">ipv6</span>
-    </button>
-    <button class="tab" onclick="switchTab('history')" role="tab" aria-selected="false" aria-controls="tab-history">
-      <span class="tab-icon">◷</span><span class="tab-label">hist</span>
-    </button>
-    <button class="tab" onclick="switchTab('quiz')"    role="tab" aria-selected="false" aria-controls="tab-quiz">
-      <span class="tab-icon">?</span><span class="tab-label">quiz</span>
-    </button>
+  <div class="tabs-row">
+    <div class="tabs" role="tablist" aria-label="Navegação">
+      <button class="tab active" onclick="switchTab('calc')"    role="tab" aria-selected="true"  aria-controls="tab-calc">
+        <span class="tab-icon">⌨</span><span class="tab-label">calc</span>
+      </button>
+      <button class="tab" onclick="switchTab('vlsm')"    role="tab" aria-selected="false" aria-controls="tab-vlsm">
+        <span class="tab-icon">⊕</span><span class="tab-label">vlsm</span>
+      </button>
+      <button class="tab" onclick="switchTab('overlap')" role="tab" aria-selected="false" aria-controls="tab-overlap">
+        <span class="tab-icon">⊗</span><span class="tab-label">overlap</span>
+      </button>
+      <button class="tab" onclick="switchTab('ipv6')"    role="tab" aria-selected="false" aria-controls="tab-ipv6">
+        <span class="tab-icon">⑥</span><span class="tab-label">ipv6</span>
+      </button>
+      <button class="tab" onclick="switchTab('history')" role="tab" aria-selected="false" aria-controls="tab-history">
+        <span class="tab-icon">◷</span><span class="tab-label">hist</span>
+      </button>
+      <button class="tab" onclick="switchTab('quiz')"    role="tab" aria-selected="false" aria-controls="tab-quiz">
+        <span class="tab-icon">?</span><span class="tab-label">quiz</span>
+      </button>
+    </div>
+    <button class="btn btn-sm mode-active" id="c-mode-toggle">[ inic ]</button>
   </div>
 
   <div class="card">
@@ -80,9 +98,7 @@
       </div>
       <div class="btn-row">
         <button class="btn btn-primary" onclick="calculate()">[ calcular ]</button>
-        <button class="btn btn-sm" onclick="exportJSON()">↓ json</button>
-        <button class="btn btn-sm" onclick="exportCSV()">↓ csv</button>
-        <button class="btn btn-sm" onclick="shareCalc()" title="Copiar link">⎘ link</button>
+        <!-- ↓ json, ↓ csv e ⎘ link temporariamente removidos -->
       </div>
       <div id="c-out"></div>
     </div>
@@ -198,13 +214,12 @@
       </div>
     </div>
 
-  </div><!-- /card -->
-</div><!-- /wrapper -->
+  </div>
+</div>
 
 <script type="module" src="/src/main.js"></script>
 
 <script>
-  // ── SERVICE WORKER (PWA) ──────────────────────────────
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
       navigator.serviceWorker.register('/sw.js')
@@ -213,7 +228,6 @@
     });
   }
 
-  // ── SHARE VIA URL ─────────────────────────────────────
   window.addEventListener('DOMContentLoaded', () => {
     const p    = new URLSearchParams(location.search);
     const ip   = p.get('ip');

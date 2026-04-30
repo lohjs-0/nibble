@@ -130,7 +130,6 @@ function showResult() {
     pct === 100 ? `Você acertou todas as ${qTotal} questões. Incrível!` :
     pct >= 80   ? `Você acertou ${qCorrect} de ${qTotal} questões. ${
                     (() => {
-                      // identifica a tag com mais erros para mencionar nominalmente
                       const tagMap2 = {};
                       qHistory.forEach(({ tag, correct }) => {
                         if (!tagMap2[tag]) tagMap2[tag] = { ok: 0, fail: 0 };
@@ -146,7 +145,6 @@ function showResult() {
                   }` :
                   `Você acertou ${qCorrect} de ${qTotal} questões. Há espaço para melhorar!`;
 
-  // monta mapa de acertos/erros por tag
   const tagMap = {};
   qHistory.forEach(({ tag, correct }) => {
     if (!tagMap[tag]) tagMap[tag] = { ok: 0, fail: 0 };
@@ -159,7 +157,6 @@ function showResult() {
   const strongTags = Object.entries(tagMap)
     .filter(([, v]) => v.fail === 0 && v.ok > 0);
 
-  // monta dica de revisão baseada na tag com mais erros
   const learnTip = weakTags.length
     ? (() => {
         const [topTag] = weakTags[0];
@@ -172,18 +169,15 @@ function showResult() {
       })()
     : 'Excelente! Todos os tópicos dominados. Tente aumentar a dificuldade ou explore sub-tópicos avançados.';
 
-  // circunferência do anel: r=32 → 2π×32 ≈ 201
   const CIRC   = 201;
   const offset = CIRC - (pct / 100) * CIRC;
 
-  // esconde opções, feedback e botão próxima
   document.getElementById('q-opts').innerHTML     = '';
   document.getElementById('q-fb').className       = 'quiz-feedback';
   document.getElementById('q-fb').textContent     = '';
   document.getElementById('q-next').style.display = 'none';
   document.getElementById('q-tag').textContent    = 'resultado final';
 
-  // injeta tela de resultado no lugar da pergunta
   document.getElementById('q-question').innerHTML = `
     <div style="font-family:inherit;text-align:left">
 
@@ -255,7 +249,6 @@ function showResult() {
     </div>
   `;
 
-  // duplo rAF garante que o elemento já está no DOM antes de animar
   requestAnimationFrame(() => {
     requestAnimationFrame(() => {
       const ring = document.getElementById('q-result-ring');
@@ -275,19 +268,17 @@ export function startNewRound() {
 }
 
 export function nextQuestion() {
-  // fim da rodada → mostra resultado (antes de qualquer reset)
+
   if (qStarted && qIdx >= ROUND_SIZE) {
     showResult();
     return;
   }
 
-  // inicia primeira rodada ou reinicia após ver resultado (qStarted=false)
   if (!qStarted) {
     shuffled = shuffle(questions).slice(0, ROUND_SIZE);
     qIdx     = 0;
     qStarted = true;
 
-    // reseta contadores ao iniciar nova rodada
     if (qTotal > 0) {
       qCorrect   = 0;
       qTotal     = 0;
@@ -308,7 +299,7 @@ export function nextQuestion() {
   document.getElementById('q-tag').textContent      = q.tag + ` · ${qIdx}/${ROUND_SIZE}`;
   document.getElementById('q-fb').textContent       = '';
   document.getElementById('q-fb').className         = 'quiz-feedback';
-  document.getElementById('q-next').style.display   = 'none'; // esconde até responder
+  document.getElementById('q-next').style.display   = 'none';
   document.getElementById('q-prog').style.width     = ((qIdx / ROUND_SIZE) * 100) + '%';
 
   const streakEl = document.getElementById('q-streak');
