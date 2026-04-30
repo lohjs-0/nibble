@@ -1,256 +1,513 @@
 <!DOCTYPE html>
+
 <html lang="pt-BR">
+
 <head>
+
   <meta charset="UTF-8"/>
+
   <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no"/>
+
   <title>Nibble — IP Toolkit</title>
 
+
+
   <link rel="manifest" href="/manifest.json"/>
+
   <meta name="theme-color" content="#28c840"/>
+
   <meta name="mobile-web-app-capable" content="yes"/>
+
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+
   <meta name="apple-mobile-web-app-title" content="Nibble"/>
+
   <link rel="apple-touch-icon" href="nibble.png"/>
+
   <link rel="icon" type="image/png" href="nibble.png"/>
 
+
+
   <meta name="description" content="Calculadora de redes IP para quem pensa em binário."/>
+
   <meta property="og:title" content="Nibble — IP Toolkit"/>
+
   <meta property="og:description" content="Calculadora de redes IP para quem pensa em binário."/>
+
   <meta property="og:type" content="website"/>
+
   <meta property="og:image" content="/nibble.png"/>
 
+
+
   <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet"/>
+
   <link rel="stylesheet" href="/style.css"/>
 
+
+
   <style>
+
     .tabs-row {
+
       display: flex;
+
       align-items: center;
+
     }
+
     .tabs-row .tabs {
+
       flex: 1;
+
     }
+
     #c-mode-toggle {
+
       flex-shrink: 0;
+
       margin-left: 8px;
+
       font-size: 10px;
+
       padding: 4px 8px;
+
       white-space: nowrap;
+
     }
+
   </style>
+
 </head>
+
 <body>
+
 <div class="wrapper">
 
+
+
   <div class="hdr">
+
     <div>
+
       <div class="hdr-logo">[ Nibble ]</div>
+
       <div class="hdr-sub">network utility toolkit — sec-lab v2.0</div>
+
     </div>
+
   </div>
 
+
+
   <div class="tabs-row">
+
     <div class="tabs" role="tablist" aria-label="Navegação">
+
       <button class="tab active" onclick="switchTab('calc')"    role="tab" aria-selected="true"  aria-controls="tab-calc">
+
         <span class="tab-icon">⌨</span><span class="tab-label">calc</span>
+
       </button>
+
       <button class="tab" onclick="switchTab('vlsm')"    role="tab" aria-selected="false" aria-controls="tab-vlsm">
+
         <span class="tab-icon">⊕</span><span class="tab-label">vlsm</span>
+
       </button>
+
       <button class="tab" onclick="switchTab('overlap')" role="tab" aria-selected="false" aria-controls="tab-overlap">
+
         <span class="tab-icon">⊗</span><span class="tab-label">overlap</span>
+
       </button>
+
       <button class="tab" onclick="switchTab('ipv6')"    role="tab" aria-selected="false" aria-controls="tab-ipv6">
+
         <span class="tab-icon">⑥</span><span class="tab-label">ipv6</span>
+
       </button>
+
       <button class="tab" onclick="switchTab('history')" role="tab" aria-selected="false" aria-controls="tab-history">
+
         <span class="tab-icon">◷</span><span class="tab-label">hist</span>
+
       </button>
+
       <button class="tab" onclick="switchTab('quiz')"    role="tab" aria-selected="false" aria-controls="tab-quiz">
+
         <span class="tab-icon">?</span><span class="tab-label">quiz</span>
+
       </button>
+
     </div>
+
     <button class="btn btn-sm mode-active" id="c-mode-toggle">[ inic ]</button>
+
   </div>
+
+
 
   <div class="card">
 
+
+
     <!-- ═══ CALCULADORA ═══ -->
+
     <div id="tab-calc" class="panel active" role="tabpanel">
+
       <div class="scan-bar"></div>
+
       <div class="row">
+
         <span class="prompt-sym">$</span>
+
         <input class="ti" id="c-ip" placeholder="IP (ex: 192.168.1.0)"
+
                spellcheck="false" autocomplete="off" inputmode="decimal"/>
+
       </div>
+
       <div class="row row-slider">
+
         <span class="lbl">CIDR /</span>
+
         <input class="sl" id="c-sl" type="range" min="1" max="32" value="24" step="1"
+
                aria-label="CIDR prefix"/>
+
         <span class="sv" id="c-sv">/24</span>
+
       </div>
+
       <div class="badge-row">
+
         <button class="badge" onclick="cEx('10.0.0.0',8)">10/8</button>
+
         <button class="badge" onclick="cEx('172.16.0.0',12)">172.16/12</button>
+
         <button class="badge" onclick="cEx('192.168.1.0',24)">192.168/24</button>
+
         <button class="badge" onclick="cEx('192.168.1.100',27)">.100/27</button>
+
         <button class="badge" onclick="cEx('10.10.50.75',20)">10.10/20</button>
+
       </div>
+
       <div class="btn-row">
+
         <button class="btn btn-primary" onclick="calculate()">[ calcular ]</button>
-        <!-- ↓ json, ↓ csv e ⎘ link temporariamente removidos -->
+
+        <button class="btn btn-sm" onclick="exportJSON()">↓ json</button>
+
+        <button class="btn btn-sm" onclick="exportCSV()">↓ csv</button>
+
+        <button class="btn btn-sm" onclick="shareCalc()" title="Copiar link">⎘ link</button>
+
       </div>
+
       <div id="c-out"></div>
+
     </div>
+
+
 
     <!-- ═══ VLSM ═══ -->
+
     <div id="tab-vlsm" class="panel" role="tabpanel">
+
       <div class="scan-bar"></div>
+
       <p class="panel-hint">// VLSM: bloco principal + hosts por sub-rede</p>
+
       <div class="row row-vlsm-base">
+
         <span class="lbl">base</span>
+
         <input class="ti" id="v-ip" placeholder="ex: 192.168.1.0"
+
                spellcheck="false" autocomplete="off" inputmode="decimal"/>
+
         <span class="lbl-slash">/</span>
+
         <input class="ti ti-cidr" id="v-cidr" placeholder="24" inputmode="numeric"/>
+
       </div>
+
       <div class="section-title">// hosts por sub-rede</div>
+
       <div id="v-subnets">
+
         <div class="row v-row">
+
           <span class="lbl">sub-rede 1</span>
+
           <input class="ti" placeholder="nº hosts (ex: 50)" inputmode="numeric"/>
+
         </div>
+
         <div class="row v-row">
+
           <span class="lbl">sub-rede 2</span>
+
           <input class="ti" placeholder="nº hosts (ex: 25)" inputmode="numeric"/>
+
         </div>
+
       </div>
+
       <div class="btn-row" style="margin-top:10px">
+
         <button class="btn btn-sm" onclick="vAddRow()">+ add</button>
+
         <button class="btn btn-sm btn-danger" onclick="vRemoveRow()">− rem</button>
+
         <button class="btn btn-primary" onclick="calcVLSM()">[ dividir ]</button>
+
       </div>
+
       <div id="v-out"></div>
+
     </div>
+
+
 
     <!-- ═══ SOBREPOSIÇÃO ═══ -->
+
     <div id="tab-overlap" class="panel" role="tabpanel">
+
       <div class="scan-bar"></div>
+
       <p class="panel-hint">// cole blocos CIDR — um por linha</p>
+
       <textarea class="ti ti-area" id="ov-input" rows="6"
+
         placeholder="192.168.1.0/24&#10;192.168.1.128/25&#10;10.0.0.0/8&#10;172.16.0.0/12"
+
         spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="none"></textarea>
+
       <div class="btn-row" style="margin-top:10px">
+
         <button class="btn btn-primary" onclick="calcOverlap()">[ verificar ]</button>
+
       </div>
+
       <div id="ov-out"></div>
+
     </div>
+
+
 
     <!-- ═══ IPv6 ═══ -->
+
     <div id="tab-ipv6" class="panel" role="tabpanel">
+
       <div class="scan-bar"></div>
+
       <div class="row">
+
         <span class="prompt-sym">$</span>
+
         <input class="ti" id="ip6-addr" placeholder="IPv6 (ex: 2001:db8::1)"
+
                spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="none"/>
+
       </div>
+
       <div class="row row-slider">
+
         <span class="lbl">prefix /</span>
+
         <input class="sl" id="ip6-sl" type="range" min="1" max="128" value="64" step="1"
+
                aria-label="IPv6 prefix"/>
+
         <span class="sv" id="ip6-sv">/64</span>
+
       </div>
+
       <div class="badge-row">
+
         <button class="badge" onclick="ip6Ex('2001:db8::1',64)">db8::1/64</button>
+
         <button class="badge" onclick="ip6Ex('fe80::1',10)">fe80::1/10</button>
+
         <button class="badge" onclick="ip6Ex('fc00::1',7)">fc00::1 ULA</button>
+
         <button class="badge" onclick="ip6Ex('2001:db8:a::',48)">db8:a::/48</button>
+
       </div>
+
       <div class="btn-row">
+
         <button class="btn btn-primary" onclick="calcIPv6()">[ calcular ipv6 ]</button>
+
       </div>
+
       <div id="ip6-out"></div>
+
     </div>
+
+
 
     <!-- ═══ HISTÓRICO ═══ -->
+
     <div id="tab-history" class="panel" role="tabpanel">
+
       <div class="scan-bar"></div>
+
       <div class="btn-row">
+
         <button class="btn btn-sm btn-danger" onclick="clearHistory()">[ limpar ]</button>
+
         <button class="btn btn-sm" onclick="exportHistoryCSV()">↓ csv</button>
+
         <button class="btn btn-sm" onclick="exportHistoryJSON()">↓ json</button>
+
       </div>
+
       <div id="hist-list"></div>
+
     </div>
+
+
 
     <!-- ═══ QUIZ ═══ -->
+
     <div id="tab-quiz" class="panel" role="tabpanel">
+
       <div class="scan-bar"></div>
+
       <div class="quiz-score">
+
         <div class="score-box">
+
           <div class="score-num" id="q-correct">0</div>
+
           <div class="score-lbl">acertos</div>
+
         </div>
+
         <div class="score-box">
+
           <div class="score-num" id="q-total">0</div>
+
           <div class="score-lbl">total</div>
+
         </div>
+
         <div class="score-box">
+
           <div class="score-num" id="q-pct">—</div>
+
           <div class="score-lbl">acurácia</div>
+
         </div>
+
       </div>
+
       <div class="progress-bar">
+
         <div class="progress-fill" id="q-prog" style="width:0%"></div>
+
       </div>
+
       <div class="quiz-box">
+
         <div class="quiz-tag" id="q-tag">CCNA / Network+</div>
+
         <div class="quiz-q" id="q-question">Pronto para testar seus conhecimentos?</div>
+
         <div class="quiz-opts" id="q-opts">
+
           <button class="quiz-opt" style="grid-column:1/-1" onclick="nextQuestion()">[ iniciar quiz ]</button>
+
         </div>
+
         <div class="quiz-feedback" id="q-fb"></div>
+
         <button class="btn btn-sm" id="q-next" style="display:none" onclick="nextQuestion()">próxima →</button>
+
       </div>
+
     </div>
 
+
+
   </div>
+
 </div>
+
+
 
 <script type="module" src="/src/main.js"></script>
 
+
+
 <script>
+
   if ('serviceWorker' in navigator) {
+
     window.addEventListener('load', () => {
+
       navigator.serviceWorker.register('/sw.js')
+
         .then(r => console.log('[nibble] SW registrado:', r.scope))
+
         .catch(e => console.warn('[nibble] SW falhou:', e));
+
     });
+
   }
 
+
+
   window.addEventListener('DOMContentLoaded', () => {
+
     const p    = new URLSearchParams(location.search);
+
     const ip   = p.get('ip');
+
     const cidr = p.get('cidr');
+
     if (ip && cidr) {
+
       const ipEl   = document.getElementById('c-ip');
+
       const slider = document.getElementById('c-sl');
+
       const sv     = document.getElementById('c-sv');
+
       if (ipEl)   ipEl.value     = ip;
+
       if (slider) slider.value   = cidr;
+
       if (sv)     sv.textContent = '/' + cidr;
+
       setTimeout(() => { if (typeof calculate === 'function') calculate(); }, 300);
+
     }
+
   });
 
+
+
   window.shareCalc = function () {
+
     const ip   = document.getElementById('c-ip')?.value?.trim();
+
     const cidr = document.getElementById('c-sl')?.value;
+
     if (!ip) { alert('Preencha o IP antes de compartilhar.'); return; }
+
     const url = `${location.origin}${location.pathname}?ip=${encodeURIComponent(ip)}&cidr=${cidr}`;
+
     navigator.clipboard.writeText(url)
+
       .then(() => alert('Link copiado!\n' + url))
+
       .catch(() => prompt('Copie o link:', url));
+
   };
 </script>
 </body>
